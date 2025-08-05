@@ -1,0 +1,30 @@
+{
+  "name": "code-playground",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
+    "@iconify/icons-vscode-icons": "^1.2.29",
+    "@iconify/vue": "^5.0.0",
+    "@vue/repl": "^4.6.2",
+    "ant-design-vue": "^4.2.6",
+    "monaco-editor": "^0.52.2",
+    "monaco-editor-vue3": "^0.1.10",
+    "split.js": "^1.6.5",
+    "vite-plugin-monaco-editor": "^1.1.0",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/tsconfig": "^0.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vue-tsc": "^2.2.12"
+  }
+}
