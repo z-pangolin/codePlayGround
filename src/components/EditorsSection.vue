@@ -4,27 +4,27 @@
       id="html-panel"
       v-model="htmlCode"
       :language="htmlType"
-      title="HTML"
+      :title="htmlType.toUpperCase()"
       icon-color="#ff4d4f"
-      theme-color="html"
+      :theme-color="htmlType"
       @change="handleCodeChange"
     />
     <CodeEditor
       id="css-panel"
       v-model="cssCode"
       :language="cssType"
-      title="CSS"
+      :title="cssType.toUpperCase()"
       icon-color="#1890ff"
-      theme-color="css"
+      :theme-color="cssType"
       @change="handleCodeChange"
     />
     <CodeEditor
       id="js-panel"
       v-model="jsCode"
       :language="jsType"
-      title="JavaScript"
+      :title="jsType"
       icon-color="#faad14"
-      theme-color="js"
+      :theme-color="jsType"
       @change="handleCodeChange"
     />
   </div>
@@ -34,7 +34,7 @@
 import { computed, onMounted } from "vue";
 import Split from "split.js";
 import CodeEditor from "./CodeEditor.vue";
-import type { LanguageType } from "../types/editor.ts";
+import type { LanguageType } from "../types/editor";
 
 interface Props {
   htmlCode: string;

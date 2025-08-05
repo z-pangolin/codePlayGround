@@ -13,11 +13,6 @@
         <a-select-option value="javascript">JavaScript</a-select-option>
         <a-select-option value="typescript">TypeScript</a-select-option>
       </a-select>
-      <a-input
-        v-model:value="headConfig"
-        placeholder="动态head配置"
-        style="width: 300px"
-      />
       <a-button
         type="primary"
         @click="handleUpdatePreview"
@@ -39,6 +34,7 @@
     <EditorSettings
       v-model="settingsVisible"
       :config="editorConfig"
+      :headConfig="headConfig"
       @save="handleSaveSettings"
     />
   </a-card>
