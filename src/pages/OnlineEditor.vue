@@ -14,9 +14,9 @@
     <div class="main-content">
       <!-- 编辑器区域 -->
       <EditorsSection
-        v-model:html-code="htmlCode"
-        v-model:css-code="cssCode"
-        v-model:js-code="jsCode"
+        v-model:htmlCode="htmlCode"
+        v-model:cssCode="cssCode"
+        v-model:jsCode="jsCode"
         :html-type="htmlType"
         :css-type="cssType"
         :js-type="jsType"
@@ -60,8 +60,6 @@ const editorConfig = ref<EditorConfig>({
 
 // 更新预览
 const updatePreview = (): void => {
-  console.log(11);
-
   if (previewRef.value) {
     previewRef.value.updateContent({
       html: htmlCode.value,

@@ -18,7 +18,7 @@
       </template>
       <div class="editor-container">
         <MonacoEditor
-          v-model="code"
+          :value="code"
           :language="language"
           @change="handleChange"
           :options="editorOptions"
@@ -85,7 +85,8 @@ const editorOptions = {
 };
 
 // 处理代码变化
-const handleChange = (): void => {
+const handleChange = (value: string): void => {
+  emit("update:modelValue", value);
   emit("change");
 };
 </script>
@@ -133,14 +134,34 @@ const handleChange = (): void => {
 }
 
 /* JavaScript编辑器主题 */
-.js-card {
+.javascript-card {
   border-top: 3px solid #faad14;
 }
 
-.js-card :deep(.ant-card-head) {
+.javascript-card :deep(.ant-card-head) {
   background: linear-gradient(135deg, #fffbe6 0%, #fff7e6 100%);
 }
-
+/* Less编辑器主题 */
+.less-card {
+  border-top: 3px solid #b37feb;
+}
+.less-card :deep(.ant-card-head) {
+  background: linear-gradient(135deg, #f9f0ff 0%, #f0f5ff 100%);
+}
+/* Scss编辑器主题 */
+.scss-card {
+  border-top: 3px solid #eb2f96;
+}
+.scss-card :deep(.ant-card-head) {
+  background: linear-gradient(135deg, #fff0f6 0%, #f9f0ff 100%);
+}
+/* TypeScript编辑器主题 */
+.typescript-card {
+  border-top: 3px solid #1890ff;
+}
+.typescript-card :deep(.ant-card-head) {
+  background: linear-gradient(135deg, #e6f7ff 0%, #f0f8ff 100%);
+}
 @media (max-width: 768px) {
   .editor-panel {
     height: 250px;
