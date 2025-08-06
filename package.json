@@ -14,7 +14,6 @@
     "@iconify/vue": "^5.0.0",
     "@vue/repl": "^4.6.2",
     "ant-design-vue": "^4.2.6",
-    "monaco-editor": "^0.52.2",
     "monaco-editor-vue3": "^0.1.10",
     "split.js": "^1.6.5",
     "vite-plugin-monaco-editor": "^1.1.0",
@@ -26,5 +25,8 @@
     "typescript": "~5.8.3",
     "vite": "^7.0.4",
     "vue-tsc": "^2.2.12"
+  },
+  "overrides": {
+    "monaco-editor": "0.33.0"
   }
 }
