@@ -18,11 +18,12 @@
       </template>
       <div class="editor-container">
         <MonacoEditor
+          theme="vs"
           :value="code"
           :language="language"
           @change="handleChange"
           :options="editorOptions"
-        />
+        ></MonacoEditor>
       </div>
     </a-card>
   </div>
@@ -32,7 +33,6 @@
 import { computed } from "vue";
 import MonacoEditor from "monaco-editor-vue3";
 import { Icon } from "@iconify/vue";
-
 import type { LanguageType, ThemeColor } from "../types/editor";
 
 interface Props {
@@ -76,7 +76,7 @@ const iconName = computed(() => {
 // 编辑器配置
 const editorOptions = {
   automaticLayout: true,
-  wordWrap: "on" as const,
+  // wordWrap: "on" as const,
   scrollBeyondLastLine: false,
   selectOnLineNumbers: true,
   folding: true,
@@ -86,6 +86,8 @@ const editorOptions = {
 
 // 处理代码变化
 const handleChange = (value: string): void => {
+  console.log("@@@@", props.language);
+
   emit("update:modelValue", value);
   emit("change");
 };

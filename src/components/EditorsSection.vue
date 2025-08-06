@@ -79,7 +79,7 @@ const handleCodeChange = (): void => {
 // 初始化Split.js
 onMounted(() => {
   Split(["#html-panel", "#css-panel", "#js-panel"], {
-    sizes: [33.33, 33.33, 33.34],
+    sizes: [33.33, 34.34, 33.34],
     minSize: 200,
     gutterSize: 8,
     cursor: "col-resize",
@@ -111,6 +111,11 @@ onMounted(() => {
   border-right: 1px solid #d9d9d9 !important;
   cursor: col-resize !important;
   position: relative !important;
+  /* 新增：限制分割条高度，避免超出编辑器 */
+  height: calc(100% - 16px) !important;
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+  border-radius: 4px !important;
 }
 
 :deep(.gutter:hover) {
@@ -125,7 +130,6 @@ onMounted(() => {
   left: 50%;
   transform: translate(-50%, -50%);
   width: 2px;
-  height: 20px;
   background: #fff;
   border-radius: 1px;
   opacity: 0.7;

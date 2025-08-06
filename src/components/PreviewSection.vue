@@ -34,20 +34,27 @@ const updateContent = (content: PreviewContent): void => {
 
   if (!doc) return;
 
-  doc.open();
-  doc.write(`
-    <html>
-      <head>
-        ${content.head}
-      </head>
-      <body>
-        ${content.html}
-        <style>${content.css}</style>
-        <script>${content.js}<\/script>
-      </body>
-    </html>
-  `);
-  doc.close();
+  // 清空原内容
+  doc.documentElement.innerHTML = "";
+  // 构建新的 html 结构
+  const html = doc.createElement("html");
+  const head = doc.createElement("head");
+  head.innerHTML = content.head;
+  const body = doc.createElement("body");
+  body.innerHTML = content.html;
+  // 插入 style
+  const style = doc.createElement("style");
+  style.textContent = content.css;
+  body.appendChild(style);
+  // 插入 script
+  if (content.js && content.js.trim()) {
+    const script = doc.createElement("script");
+    script.textContent = content.js;
+    body.appendChild(script);
+  }
+  html.appendChild(head);
+  html.appendChild(body);
+  doc.replaceChild(html, doc.documentElement);
 };
 
 // 暴露方法给父组件
