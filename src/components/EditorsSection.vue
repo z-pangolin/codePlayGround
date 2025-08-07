@@ -6,6 +6,7 @@
       :language="htmlType"
       :title="htmlType.toUpperCase()"
       icon-color="#ff4d4f"
+      :editorConfig="editorConfig"
       :theme-color="htmlType"
       @change="handleCodeChange"
     />
@@ -15,6 +16,7 @@
       :language="cssType"
       :title="cssType.toUpperCase()"
       icon-color="#1890ff"
+      :editorConfig="editorConfig"
       :theme-color="cssType"
       @change="handleCodeChange"
     />
@@ -23,6 +25,7 @@
       v-model="jsCode"
       :language="jsType"
       :title="jsType"
+      :editorConfig="editorConfig"
       icon-color="#faad14"
       :theme-color="jsType"
       @change="handleCodeChange"
@@ -34,7 +37,7 @@
 import { computed, onMounted } from "vue";
 import Split from "split.js";
 import CodeEditor from "./CodeEditor.vue";
-import type { LanguageType } from "../types/editor";
+import type { LanguageType, EditorConfig } from "../types/editor";
 
 interface Props {
   htmlCode: string;
@@ -43,6 +46,7 @@ interface Props {
   htmlType: LanguageType;
   cssType: LanguageType;
   jsType: LanguageType;
+  editorConfig: EditorConfig;
 }
 
 interface Emits {
