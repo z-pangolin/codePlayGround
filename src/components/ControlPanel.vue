@@ -34,7 +34,7 @@
     <EditorSettings
       v-model="settingsVisible"
       :config="editorConfig"
-      :headConfig="headConfig"
+      v-model:headConfig="headConfig"
       @save="handleSaveSettings"
     />
   </a-card>

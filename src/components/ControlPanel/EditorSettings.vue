@@ -182,7 +182,6 @@ watch(
 
 const handleSave = () => {
   emit("update:headConfig", localHeadConfig.value);
-  emit("update:config", { ...formData });
   emit("save", { ...formData });
   visible.value = false;
 };

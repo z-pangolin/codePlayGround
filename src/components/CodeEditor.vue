@@ -33,7 +33,7 @@
 import { computed } from "vue";
 import MonacoEditor from "monaco-editor-vue3";
 import { Icon } from "@iconify/vue";
-import type { LanguageType, ThemeColor } from "../types/editor";
+import type { LanguageType, ThemeColor, EditorConfig } from "../types/editor";
 
 interface Props {
   modelValue: string;
@@ -41,6 +41,7 @@ interface Props {
   title: string;
   iconColor: string;
   themeColor: ThemeColor;
+  editorConfig: EditorConfig;
 }
 
 interface Emits {
@@ -73,16 +74,20 @@ const iconName = computed(() => {
   );
 });
 
-// 编辑器配置
-const editorOptions = {
+// 动态编辑器配置
+const editorOptions = computed(() => ({
   automaticLayout: true,
-  // wordWrap: "on" as const,
+  wordWrap: props.editorConfig.wordWrap ? "on" : "off",
   scrollBeyondLastLine: false,
-  selectOnLineNumbers: true,
-  folding: true,
-  fontSize: 15,
-  lineHeight: 20,
-};
+  selectOnLineNumbers: props.editorConfig.lineNumbers,
+  folding: props.editorConfig.folding,
+  fontSize: props.editorConfig.fontSize,
+  lineHeight: props.editorConfig.lineHeight,
+  tabSize: props.editorConfig.tabSize,
+  minimap: {
+    enabled: props.editorConfig.minimap,
+  },
+}));
 
 // 处理代码变化
 const handleChange = (value: string): void => {
